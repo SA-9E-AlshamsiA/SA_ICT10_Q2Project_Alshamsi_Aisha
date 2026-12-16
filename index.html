@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <!-- PyScript -->
+    <link rel="stylesheet" href="https://pyscript.net/releases/2025.7.3/core.css" />
+    <script type="module" src="https://pyscript.net/releases/2025.7.3/core.js"></script>
+
+    <title>Home Page</title>
+
+    <style>
+        body {
+            background-image: url("https://i.pinimg.com/736x/6d/4b/9a/6d4b9ab1a1646356017e397d5df92fd7.jpg"); /* chiikawa bg */
+            background-color: #c7edff; /* just in case the image doesn't load */
+            background-size: cover; /* makes the image stretch to fit the whole screen */
+            background-position: center; /* keeps the middle of the image the middle */
+            background-attachment: fixed; /* keeps it from moving when you scroll */
+        }
+
+        .options-wrap {
+            display: flex; /* makes the page buttons side by side */
+            justify-content: center; /*centers the buttons */
+            align-items: center; /* makes the items even vertcally */
+            gap: 12px; /* adds a gap between the buttons */
+            background: transparent; /* transparent area behind the buttons */
+            padding-top: 16px;
+        }
+
+        .options {
+            color: #5c3d2e;
+            text-decoration: none; /* removes the underline*/
+            font-weight: bold;
+            padding: 8px 14px; /* adds space for the text */
+            background-color: #c7edff;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .options:hover {
+            background-color: #9fe1ff;
+        }
+
+        body.theme-element .options {
+            color: #5c4033;
+            background-color: #f7e6e8;
+        }
+
+        body.theme-element .options:hover {
+            background-color: #e6a1b2;
+        }
+
+        .page-section {
+            display: none;
+        }
+
+        .page-section.active {
+            display: block;
+        }
+
+        #page-home .card-box {
+            /* the box that holds the form */
+            background-color: #c7edff;  
+            border: 3px solid #5c3d2e;                
+            border-radius: 16px;
+        }
+        #page-home h3 { color: #5c3d2e; } /* turns the heading brown */
+        #page-home .btn-blue {
+            background-color: #a1e1ff;
+            color: #5c3d2e;
+        }
+        #page-home .btn-blue:hover {
+            background-color: #9fe1ff;
+            color:#5c3d2e;
+        }
+        #home_result {
+            /* the results box */
+            background-color: #5c3d2e;   
+            color: #c7edff;              
+            font-size: 20px;
+        }
+
+        #page-element .card {
+            border: none;
+            border-radius: 20px;
+            background-color: #fcf8f5;
+        }
+
+        #page-element .card-header {
+            background-color: #e6a1b2 !important; /* added !important in lines 33 until 72 so that the colors stay since it somehow doesn't change without it */
+            color: #ffffff !important;
+            border-radius: 20px 20px 0 0 !important;
+        }
+
+        #page-element .form-label, #page-element h5, #page-element .text-primary {
+            color: #5c4033 !important;
+        }
+
+        #page-element .alert-info {
+            background-color: #f7e6e8;
+            border-color: #f2d1d4;
+            color: #5c4033;
+        }
+
+        #page-element .btn-success {
+            background-color: #b4c8a8 !important;
+            border-color: #b4c8a8 !important;
+            color: #5c4033 !important;
+            font-weight: bold;
+        }
+
+        #page-element .btn-success:hover {
+            background-color: #a3b997 !important;
+            border-color: #a3b997 !important;
+        }
+
+        #element_result {
+            min-height: 120px;
+            font-size: 1.05rem;
+            background: #ffffff;
+            border-left: 6px solid #b4c8a8;
+            color: #5c4033;
+        }
+
+        #page-element .footer-text {
+            font-size: 0.9rem;
+            color: #5c4033;
+            background-color: #f7e6e8 !important;
+            border-radius: 0 0 20px 20px !important;
+        }
+
+        #page-club .card-box {
+            /* the box that holds the form */
+            background-color: #c7edff;  
+            border: 3px solid #5c3d2e;                
+            border-radius: 16px;
+        }
+        #page-club h3 { color: #5c3d2e; } /* turns the heading brown */
+        #page-club .btn-blue {
+            background-color: #a1e1ff;
+            color: #5c3d2e;
+        }
+        #page-club .btn-blue:hover {
+            background-color: #9fe1ff;
+            color:#5c3d2e;
+        }
+        #output {
+            /* the results box */
+            background-color: #5c3d2e;   
+            color: #c7edff;              
+            font-size: 20px;
+        }
+
+        #page-creator .aboutme-container {
+            margin: 24px auto 0;
+            text-align: center; /*centers all the elements here*/
+            width: 600px; /*makes the container stay 600px*/
+            max-width: 95%;
+            color:#5c3d2e;
+        }
+
+        #page-creator .avatar {
+            width: 150px; /*makes pfp 150px wide*/
+            height: 150px; /*makes pfp 150px tall*/
+            object-fit: cover; /*fills the image to the dimensions above*/
+            border-radius: 50%; /*turns the image into a circle*/
+            border: 4px solid #9fe1ff;
+            display: block; 
+            margin: 0 auto 16px;
+        }
+
+        #page-creator .intro-list {
+            text-align: left; /*aligns text to the left*/
+            background-color: #c7edff;
+            padding: 20px 24px 20px 40px;
+            border-radius: 12px;
+        }
+
+        #page-creator .intro-list li {
+            margin-bottom: 8px; /* adds 8px space at the bottom*/
+        }
+    </style>
+</head>
+<body>
+    <div class="options-wrap"> 
+        <button type="button" class="options" onclick="showPage('home')">Home Page</button> <!-- js shows whatever file you clicked -->
+        <button type="button" class="options" onclick="showPage('element')">Element Checker</button> <!-- js shows whatever file you clicked -->
+        <button type="button" class="options" onclick="showPage('club')">School Club Members</button> <!-- js shows whatever file you clicked -->
+        <button type="button" class="options" onclick="showPage('creator')">Meet the Creator</button> <!-- js shows whatever file you clicked -->
+    </div>
+
+    <div id="page-home" class="page-section active">
+        <div class="container mt-5">
+            <div class="card-box p-4">
+                <h3 class="mb-4">ꨄ︎₊˚⊹ Are you a member of the club? ₊˚⊹♡:</h3>
+                <form class="mb-4">
+                    <div class="mb-3">
+                        <input type="text" id="home_first_name" class="form-control" placeholder="Enter the first name">
+                    </div>
+                    <div class="mb-3">
+                        <input type="text" id="home_last_name" class="form-control" placeholder="Enter the last name">
+                    </div>
+                    <input type="button" value="Submit" py-click="candidate_checker" class="btn btn-blue">
+                </form>
+                <div id="home_result" class="p-3 rounded"></div>
+            </div>
+        </div>
+    </div>
+
+    <div id="page-element" class="page-section">
+        <!-- centers everything -->
+        <div id="element-checker" class="container py-5"> 
+
+            <div class="row justify-content-center">
+
+                <div class="col-lg-7 col-md-9">
+
+                    <div class="card shadow-lg">
+
+                        <div class="card-header bg-primary text-white text-center p-4">
+
+                            <h2>
+                                <i class="bi bi-flask-fill"></i>
+                                ⋆. ⌬ ˚ Non-Metal Elements ☣︎ :•.
+                            </h2>
+
+                            <p class="mb-0">
+                                Periodic Table Information Finder
+                            </p>
+
+                        </div>
+
+                        <div class="card-body p-4">
+                            <!-- provides the instructions for the user -->
+                            <div class="alert alert-info"> 
+                                <strong>Instructions:</strong><br>
+                                Enter the <b>symbol</b> of a non-metal element
+                                (Example: H, O, Cl, Ne, Xe).
+                            </div>
+
+                            <form>
+                                <!-- input field container -->
+                                <div class="mb-3">
+
+                                    <label class="form-label fw-bold">
+                                        <i class="bi bi-search"></i>
+                                        Element Symbol
+                                    </label>
+                                    <!-- where the user will input the symbol-->
+                                    <input
+                                        type="text"
+                                        id="element_name"
+                                        class="form-control form-control-lg"
+                                        placeholder="Enter the symbol here">
+
+                                </div>
+
+                                <div class="d-grid">
+                                    <!-- when the button is clicked, it will run the element_checker in the main.py file-->
+                                    <input
+                                        type="button"
+                                        py-click="element_checker"
+                                        value="Check Details"
+                                        class="btn btn-success btn-lg">
+
+                                </div>
+
+                            </form>
+
+                            <hr>
+
+                            <h5 class="text-primary">
+                                <i class="bi bi-card-list"></i>
+                                Result
+                            </h5>
+                            <!-- shows the results of the  search-->
+                            <div id="element_result" class="rounded p-3 shadow-sm">
+
+                            </div>
+
+                        </div>
+
+                        <div class="card-footer bg-light text-center footer-text">
+
+                            Skills Test • 2nd Quarter • Aisha
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+
+    <div id="page-club" class="page-section">
+        <div class="container mt-5">
+            <div class="card-box p-4">
+                <h3 class="mb-4">ꨄ︎₊˚⊹ Chiikawa Club Members ₊˚⊹♡:</h3>
+                <form class="mb-4">
+                    <div class="mb-3">
+                        <input type="text" id="club_first_name" class="form-control" placeholder="Enter the first name">
+                    </div>
+                    <div class="mb-3">
+                        <input type="text" id="club_last_name" class="form-control" placeholder="Enter the last name">
+                    </div>
+                    <input type="button" value="Submit" py-click="result_checker" class="btn btn-blue">
+                </form>
+                <div id="output" class="p-3 rounded"></div>
+            </div>
+        </div>
+    </div>
+
+    <div id="page-creator" class="page-section">
+        <div class="aboutme-container">
+            <img src="https://i.pinimg.com/1200x/37/17/c7/3717c7b3df5dca58e643c1989f40badc.jpg" alt="My Photo" class="avatar" />
+            <h1>˚˖𓍢ִ໋❀ About Me ⋆˚꩜｡ּ</h1>
+
+            <ul class="intro-list">
+                <li><strong>Intro:</strong> Hii! I'm Aisha, a student in coding, and this is my webpage (๑>◡<๑) </li>
+                <li><strong>Interests:</strong> 🕹️⋆˚࿔ Gaming 👾, ⋆☕︎ ˖ reading 📖, and ˖ ݁♬⋆ listening to music. 🎶</li>
+                <li><strong>Favorite Song:</strong> 𓏲ּ𝄢 Don't Let Me Go - CAS 𑣲𝄞</li>
+            </ul>
+        </div>
+    </div>
+
+    <script>
+        function showPage(page) {
+            document.querySelectorAll('.page-section').forEach(section => {
+                section.classList.remove('active');
+            });
+            document.getElementById('page-' + page).classList.add('active');
+            document.body.classList.remove('theme-element');
+
+            if (page === 'home') {
+                document.title = 'Home Page';
+                document.body.style.backgroundImage = 'url("https://i.pinimg.com/736x/6d/4b/9a/6d4b9ab1a1646356017e397d5df92fd7.jpg")';
+                document.body.style.backgroundColor = '#c7edff';
+            } else if (page === 'element') {
+                document.title = 'Element Checker';
+                document.body.style.backgroundImage = 'url("https://i.pinimg.com/736x/4a/3e/99/4a3e99a137bc9ef9c30f38ddb3275b22.jpg")';
+                document.body.style.backgroundColor = '';
+                document.body.classList.add('theme-element');
+            } else if (page === 'club') {
+                document.title = 'School Club Members';
+                document.body.style.backgroundImage = 'url("https://i.pinimg.com/736x/6d/4b/9a/6d4b9ab1a1646356017e397d5df92fd7.jpg")';
+                document.body.style.backgroundColor = '#c7edff';
+            } else if (page === 'creator') {
+                document.title = 'Meet the Creator';
+                document.body.style.backgroundImage = 'url("https://i.pinimg.com/736x/58/cd/37/58cd37a46d43bf299b78fe17da5c0d6d.jpg")';
+                document.body.style.backgroundColor = '';
+            }
+        }
+    </script>
+
+    <!-- connects the files together to work the code -->
+    <py-script src="main.py"></py-script>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
